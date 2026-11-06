@@ -23,14 +23,21 @@
     nixvim = {
       url = "github:nix-community/nixvim";
     };
+
+		nixpkgs-old.url = "github:NixOS/nixpkgs/b2a8dd2e5543c2dab0a8f20742eb93ebf94a2759";
   };
 
-  outputs = inputs@{ self, nixpkgs, home-manager, zen-browser, hytale-launcher, nixvim, ... }:
+  outputs = inputs@{ self, nixpkgs, home-manager, zen-browser, hytale-launcher, nixvim, nixpkgs-old, ... }:
     let
       inherit (self) outputs;
       lib = nixpkgs.lib;
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
+
+			oldPkgs = import nixpkgs-old {
+				inherit system;
+				config.allowUnfree = true;
+			};
     in {
 
 		overlays.local = import ./packages;
@@ -42,14 +49,14 @@
     nixosConfigurations = {
       nixos = lib.nixosSystem {
         inherit system;
-        specialArgs = { inherit inputs outputs; };
+        specialArgs = { inherit inputs outputs oldPkgs; };
         modules = [ ./configuration.nix ];
       };
     };
     homeConfigurations = {
       alysara = home-manager.lib.homeManagerConfiguration {
         inherit pkgs;
-        extraSpecialArgs = { inherit inputs outputs; };
+        extraSpecialArgs = { inherit inputs outputs oldPkgs; };
         modules = [ 
           ./home/home.nix
           nixvim.homeModules.nixvim

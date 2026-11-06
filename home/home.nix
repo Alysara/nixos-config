@@ -111,6 +111,7 @@
     # rustc
 		direnv
 		nix-direnv
+		linuxPackages.cpupower
 		# mysql-workbench
 
     # inputs.hytale-launcher.packages.${stdenv.hostPlatform.system}.default
@@ -210,7 +211,7 @@
     enable = true;
     allowImages = true;
     extraOptions = [
-      "-max-items" "5"
+      "-max-items" "100"
       "-max-dedupe-search" "10"
     ];
   };

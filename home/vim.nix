@@ -513,7 +513,7 @@
 				action.__raw = "function() require('nvim-treesitter-textobjects.move').goto_next_end('@function.outer', 'textobjects') end";
 			}
       {
-        options.desc = "Goto start of previous method"; mode = ["n" "v"]; key = "]m";
+        options.desc = "Goto start of previous method"; mode = ["n" "v"]; key = "[m";
 				action.__raw = "function() require('nvim-treesitter-textobjects.move').goto_previous_start('@function.outer', 'textobjects') end";
 			}
       {

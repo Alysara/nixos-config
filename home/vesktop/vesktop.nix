@@ -1,9 +1,10 @@
-{ pkgs, ... }:
+{ oldPkgs, ... }:
 
 {
   xdg.configFile."vesktop/settings/quickCss.css".source = ./quick.css;
   programs.vesktop = {
     enable = true;
+		# package = oldPkgs.vesktop;
 
     settings = {
       appBadge = false;
