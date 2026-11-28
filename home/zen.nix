@@ -254,6 +254,10 @@
         "zen.ctrlTab.show-pending-tabs" = true;
         "zen.widget.linux.transparency" = true;
         "zen.workspaces.force-container-workspace" = true;
+
+				# Ensure Personal workspace is open on boot.
+				"zen.workspaces.active" = "c6de089c-410d-4206-961d-ab11f988d40a";
+				"zen.workspaces.continue-where-left-off" = true;
       };
 
       keyboardShortcuts = [
@@ -287,6 +291,9 @@
         "f4866f39-cfd6-4498-ab92-54213b8279dc" # Animations Plus
         "4c2bec61-7f6c-4e5c-bdc6-c9ad1aba1827" # Vertical Split Tab Groups
         "6f11c932-b992-433e-8c80-56a613cc511e" # Left close button
+				"c01d3e22-1cee-45c1-a25e-53c0f180eea8" # Ghost Tabs
+				"ae7868dc-1fa1-469e-8b89-a5edf7ab1f24" # Load Bar
+				"803c7895-b39b-458e-84f8-a521f4d7a064" # Hide Inactive Workspaces
       ];
 
       containersForce = true;

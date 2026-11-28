@@ -154,6 +154,14 @@
   system.stateVersion = "25.05"; # Did you read the comment?
   
   hardware.bluetooth.enable = true;
+
+	# Fix issue where audio quality is horrible with bluetooth headset through
+	# secondary audio channel, like youtube audio while in a discord call.
+	services.pipewire.wireplumber.extraConfig."11-bluetooth-policy" = {
+		"wireplumber.settings" = {
+			"bluetooth.autoswitch-to-headset-profile" = false;
+		};
+	};
   
   services.blueman.enable = true;
   # services.blueman.withApplet = false;
@@ -348,5 +356,6 @@
     #   };
     # };
   # };
+
 
 }

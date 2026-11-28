@@ -103,6 +103,7 @@
     geekbench
     # cinny-desktop
 		bluetuith
+		discord
 
     gimp
     obsidian
@@ -112,6 +113,7 @@
 		direnv
 		nix-direnv
 		linuxPackages.cpupower
+
 		# mysql-workbench
 
     # inputs.hytale-launcher.packages.${stdenv.hostPlatform.system}.default

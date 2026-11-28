@@ -93,14 +93,22 @@ in
         animations.enabled = false;
 
         general = {
-          border_size = 1;
+          border_size = 2;
           # no_border_on_floating = false;
           gaps_in = 0;
           gaps_out = 10;
           float_gaps = 0;
           gaps_workspaces = 0;
-          "col.inactive_border" = "0xff444444";
-          "col.active_border" = "0xff89b4fa";
+					"col.active_border" = {
+						colors = [ "rgba(89b4faee)" "rgba(cba6f7ee)" ];
+						angle = 45;
+					};
+
+					"col.inactive_border" = {
+						colors = [ "rgba(444444aa)" "rgba(2a2a2aaa)" ];
+						angle = 45;
+					};
+
           "col.nogroup_border" = "0xffffaaff";
           "col.nogroup_border_active" = "0xffff00ff";
           layout = "dwindle";
@@ -121,7 +129,7 @@ in
         };
 
         decoration = {
-          rounding = 0;
+          rounding = 10;
           rounding_power = 2;
           active_opacity = 1;
           inactive_opacity = 0.8;
@@ -171,35 +179,42 @@ in
         };
 			};
 
+			curve = [
+				(call ["easeOutQuint"   { type = "bezier"; points = [[0.23 1]    [0.32 1]]; }])
+				(call ["easeInOutCubic" { type = "bezier"; points = [[0.65 0.05] [0.36 1]]; }])
+				(call ["linear"         { type = "bezier"; points = [[0    0]    [1    1]]; }])
+				(call ["almostLinear"   { type = "bezier"; points = [[0.5  0.5]  [0.75 1]]; }])
+				(call ["quick"          { type = "bezier"; points = [[0.15 0]    [0.1  1]]; }])
+				(call ["easy"           { type = "spring"; mass = 1; stiffness = 500; dampening = 32; }])
+			];
 
-			# curve = [
-			# 	(call ["easeOutQuint"   { type = "bezier"; points = [[0.23 1]    [0.32 1]]; }])
-			# 	(call ["easeInOutCubic" { type = "bezier"; points = [[0.65 0.05] [0.36 1]]; }])
-			# 	(call ["linear"         { type = "bezier"; points = [[0    0]    [1    1]]; }])
-			# 	(call ["almostLinear"   { type = "bezier"; points = [[0.5  0.5]  [0.75 1]]; }])
-			# 	(call ["quick"          { type = "bezier"; points = [[0.15 0]    [0.1  1]]; }])
-			# 	(call ["easy"           { type = "spring"; mass = 1; stiffness = 500; dampening = 32; }])
-			# ];
-			#
-			# animation = map (a: a // { speed = a.speed * 0.25; })[
-			# 	{ leaf = "global";           enabled = true; speed = 10;   bezier = "default"; }
-			# 	{ leaf = "border";           enabled = true; speed = 5.39; bezier = "easeOutQuint"; }
-			# 	{ leaf = "windows";          enabled = true; speed = 1;    spring = "easy"; }
-			# 	{ leaf = "windowsIn";        enabled = true; speed = 1;    spring = "easy";           style = "popin 40%"; }
-			# 	{ leaf = "windowsOut";       enabled = true; speed = 1;    spring = "easy";           style = "popin 60%"; }
-			# 	{ leaf = "windowsMove";      enabled = true; speed = 1;    spring = "easy";           style = "popin 40%"; }
-			# 	{ leaf = "fadeIn";           enabled = true; speed = 1.73; bezier = "almostLinear"; }
-			# 	{ leaf = "fadeOut";          enabled = true; speed = 1.46; bezier = "almostLinear"; }
-			# 	{ leaf = "fade";             enabled = true; speed = 3.03; bezier = "quick"; }
-			# 	{ leaf = "layers";           enabled = true; speed = 3.81; bezier = "easeOutQuint"; }
-			# 	{ leaf = "layersIn";         enabled = true; speed = 4;    bezier = "easeOutQuint";   style = "fade"; }
-			# 	{ leaf = "layersOut";        enabled = true; speed = 1.5;  bezier = "linear";         style = "fade"; }
-			# 	{ leaf = "fadeLayersIn";     enabled = true; speed = 1.79; bezier = "almostLinear"; }
-			# 	{ leaf = "fadeLayersOut";    enabled = true; speed = 1.39; bezier = "almostLinear"; }
-			# 	{ leaf = "workspaces";       enabled = true; speed = 3;    bezier = "easeInOutCubic"; style = "slide"; }
-			# 	{ leaf = "specialWorkspace"; enabled = true; speed = 3;    bezier = "easeInOutCubic"; style = "slidevert"; }
-			# 	{ leaf = "zoomFactor";       enabled = true; speed = 7;    bezier = "quick"; }
-			# ];
+			animation = map (a: a // { speed = a.speed * 0.6; })[
+				{
+					leaf = "borderangle";
+					enabled = true;
+					speed = 30;
+					bezier = "linear";
+					style = "loop";
+				}
+
+				{ leaf = "global";           enabled = true; speed = 10;   bezier = "default"; }
+				{ leaf = "border";           enabled = true; speed = 5.39; bezier = "easeOutQuint"; }
+				{ leaf = "windows";          enabled = true; speed = 1;    spring = "easy"; }
+				{ leaf = "windowsIn";        enabled = true; speed = 1;    spring = "easy";           style = "popin 40%"; }
+				{ leaf = "windowsOut";       enabled = true; speed = 1;    spring = "easy";           style = "popin 60%"; }
+				{ leaf = "windowsMove";      enabled = true; speed = 1;    spring = "easy";           style = "popin 40%"; }
+				{ leaf = "fadeIn";           enabled = true; speed = 1.73; bezier = "almostLinear"; }
+				{ leaf = "fadeOut";          enabled = true; speed = 1.46; bezier = "almostLinear"; }
+				{ leaf = "fade";             enabled = true; speed = 3.03; bezier = "quick"; }
+				{ leaf = "layers";           enabled = true; speed = 3.81; bezier = "easeOutQuint"; }
+				{ leaf = "layersIn";         enabled = true; speed = 4;    bezier = "easeOutQuint";   style = "fade"; }
+				{ leaf = "layersOut";        enabled = true; speed = 1.5;  bezier = "linear";         style = "fade"; }
+				{ leaf = "fadeLayersIn";     enabled = true; speed = 1.79; bezier = "almostLinear"; }
+				{ leaf = "fadeLayersOut";    enabled = true; speed = 1.39; bezier = "almostLinear"; }
+				{ leaf = "workspaces";       enabled = true; speed = 3;    bezier = "easeInOutCubic"; style = "slide"; }
+				{ leaf = "specialWorkspace"; enabled = true; speed = 3;    bezier = "easeInOutCubic"; style = "slidevert"; }
+				{ leaf = "zoomFactor";       enabled = true; speed = 7;    bezier = "quick"; }
+			];
     };
   };
 }

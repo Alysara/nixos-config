@@ -1,10 +1,12 @@
-{ oldPkgs, ... }:
+{ oldPkgs, config, ... }:
 
 {
   xdg.configFile."vesktop/settings/quickCss.css".source = ./quick.css;
+	home.file."${config.xdg.configHome}/vesktop/settings.json".force = true;
+
   programs.vesktop = {
     enable = true;
-		# package = oldPkgs.vesktop;
+    # package = oldPkgs.vesktop;
 
     settings = {
       appBadge = false;
@@ -49,13 +51,12 @@
           DisableCallIdle.enabled = true;
           VoiceMessages.enabled = true;
           CustomRPC.enabled = true;
-					FakeNitro = {
-						enabled = true;
-						transformCompoundSentence = true;
-					};
+          FakeNitro = {
+            enabled = true;
+            transformCompoundSentence = true;
+          };
         };
       };
     };
   };
 }
-

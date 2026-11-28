@@ -588,6 +588,17 @@
 			require('kitty-scrollback').setup({
 				yank_register_enabled = false,
 			})
+
+			vim.defer_fn(function()
+				vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
+				vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none" })
+				vim.api.nvim_set_hl(0, "FloatTitle", { bg = "none" })
+				vim.api.nvim_set_hl(0, "NormalNC", { bg = "none" })
+				vim.api.nvim_set_hl(0, "FloatBorder", { bg = "none" })
+				vim.api.nvim_set_hl(0, "SignColumn", { bg = "none" })
+				vim.api.nvim_set_hl(0, "EndOfBuffer", { bg = "none" })
+				vim.api.nvim_set_hl(0, "DiagnosticFloatingInfo", { bg = "none" })
+			end, 100)
 		'';
   # 	-- init = function()
   # 	-- 	vim.cmd.colorscheme('catppuccin-mocha')
@@ -609,16 +620,6 @@
   # --     									vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none" })
   # --     								end,
   # --     							})
-  #     							-- vim.defer_fn(function()
-  #     							-- 	vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
-  #     							-- 	vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none" })
-  #     							-- 	vim.api.nvim_set_hl(0, "FloatTitle", { bg = "none" })
-  #     							-- 	vim.api.nvim_set_hl(0, "NormalNC", { bg = "none" })
-  #     							-- 	vim.api.nvim_set_hl(0, "FloatBorder", { bg = "none" })
-  #     							-- 	vim.api.nvim_set_hl(0, "SignColumn", { bg = "none" })
-  #     							-- 	vim.api.nvim_set_hl(0, "EndOfBuffer", { bg = "none" })
-  #     							-- 	vim.api.nvim_set_hl(0, "DiagnosticFloatingInfo", { bg = "none" })
-  #     							-- end, 100)
   # --     								vim.api.nvim_create_autocmd("DirChanged", {
   # --     								callback = function()
   # --     									local function wait_for_cc(attempts)

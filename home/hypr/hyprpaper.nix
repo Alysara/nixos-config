@@ -1,6 +1,6 @@
 { lib, ... }:
 let
-  wallpaper = toString ../../images/cliff-tree.jpg;
+  wallpaper = "${../../images/cliff-tree.jpg}";
 in {
   wayland.windowManager.hyprland.settings = {
     #exec-once = [
